@@ -1,128 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,
-initial-scale=1.0">
-<title>Frostman</title>
-<style>
-*{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-  body {
-    backgroung: #080b18;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-  header {
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-}
-.logo {
-  color: #00d9ff;
-  font-size: 28px;
-  font-weight:bold;
-}
-  nav a {
-    color: white;
-    text-decoration: none;
-    margin-left:20px;
-  }
-  .hero {
-    min-height: 75vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    animation: appear 1.5s ease;
-  }
-  h1 {
-    font-size: clamp(40px, 8vw, 75px);
-    margin-bottom: 20px;
-  }
-  h1 span {
-    color: #00d9ff;
-  }
-  .hero p {
-    color: #b9c2d8;
-    font-size: 18px;
-    line-height: 1.7;
-  }
-  .btn {
-    margin-top: 30px;
-    padding: 15px 35px;
-    background: #00d9ff;
-    color: #080b18;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-  }
-  .cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 30px
-  }
-  .card {
-    background: #131a30;
-    border: 1px solid #263553;
-    padding: 30px
-    border-radius: 15px;
-    width: 250px;
-    text-align: center;
-    transition: .3s;
-  }
-  .card:hover {
-    transform: translateY(-10PX);
-    border-color: #00d9ff;
-  }
-  .card p {
-    color: #3b9c2d;
-  }
-  footer {
-    text-align: center;
-    padding: 25px;
-    color: #8993aa;
-  }
-  @keyframes apear {
-    from {opacity: 0; transform:
-      translateY(30PX);}
-    to {opacity: 1; transform:
-      translateY(0);}
-  }
-  </stle>
-  </head>
-  <body>
-  <header>
-  <div class="logo">FROSTMAN.</div>
-  <nav>
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  </nav>
-  </header>
-  <section class="hero" id="home">
-  <h1>Welcome to <span>Frostman</span></h1>
-  <p>Welcome to my digital world.Explore creativity,technology and something extraordinary.</p>
-  <a href="#about"
-  class="btn">Explore More</a>
-  </section>
-  <section class="cards" id="about">
-  <div class="card">
-  <h2>Creativity</h2>
-  <p>Turning amazing ideas into reality.</p>
-  </div>
-  <div class="card">
-  <h2>Technology</h2>
-  <p>Building something different and special.</p>
-  </div>
-  </section>
-  <footer>© 2026 Frostman. All rights reserved.</footer>
-  </body>
-  </html>
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Nzenweaku Sopuruchukwu Michael, a creative developer and student.">
+    <title>Nzenweaku Sopuruchukwu Michael | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-glow glow-one" aria-hidden="true"></div>
+    <div class="page-glow glow-two" aria-hidden="true"></div>
+
+    <header class="nav-wrap">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Go to home">
+                <span class="brand-mark">NSM</span>
+                <span class="brand-name">Sopuruchukwu</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-links">
+                <a class="nav-link active" href="#home">Home</a>
+                <a class="nav-link" href="#about">About Me</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link nav-cta" href="#contact">Contact Me</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section hero" id="home">
+            <div class="hero-content reveal">
+                <div class="availability"><span></span> Available for opportunities</div>
+                <p class="eyebrow">Personal Portfolio</p>
+                <h1>Nzenweaku<br><span>Sopuruchukwu Michael</span></h1>
+                <p class="hero-role">Creative <strong>Developer &amp; Student</strong></p>
+                <p class="hero-description">
+                    I create polished digital experiences and turn ideas into functional,
+                    thoughtful designs, with a focus on growth and continuous learning.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#contact">Let's work together <span>→</span></a>
+                    <a class="button button-secondary" href="#about">Explore my story</a>
+                </div>
+                <div class="hero-socials" aria-label="Social links">
+                    <a href="https://github.com/tirchee011-ux" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:nzenweaku@example.com">Email</a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal" aria-label="Portfolio identity">
+                <div class="orbit orbit-one" aria-hidden="true"></div>
+                <div class="orbit orbit-two" aria-hidden="true"></div>
+                <div class="code-chip" aria-hidden="true">&lt;/&gt;</div>
+                <div class="portrait-card">
+                    <div class="portrait-grid" aria-hidden="true"></div>
+                    <div class="monogram">N<span>SM</span></div>
+                </div>
+                <div class="status-chip"><span></span> Open to opportunities</div>
+            </div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="section-heading reveal">
+                <p class="eyebrow">About Me</p>
+                <h2>Building with purpose,<br><span>learning with passion.</span></h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-copy reveal">
+                    <p class="lead">
+                        I am a motivated student who enjoys learning new technologies,
+                        solving problems, and creating work that looks clean and feels effortless.
+                    </p>
+                    <p>
+                        My approach combines curiosity, discipline, and attention to detail.
+                        I value strong communication, continuous improvement, and meaningful results.
+                    </p>
+                    <a class="text-link" href="#skills">View my skills <span>→</span></a>
+                </div>
+
+                <div class="stats-grid reveal">
+                    <article><strong>100%</strong><span>Commitment to growth</span></article>
+                    <article><strong>5+</strong><span>Core skill areas</span></article>
+                    <article><strong>∞</strong><span>Ideas to explore</span></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section skills" id="skills">
+            <div class="section-heading reveal">
+                <p class="eyebrow">My Skills</p>
+                <h2>Tools and abilities for<br><span>digital creation.</span></h2>
+            </div>
+
+            <div class="skill-grid">
+                <article class="skill-card reveal">
+                    <p>01</p><div class="skill-icon">&lt;/&gt;</div>
+                    <h3>Web Development</h3>
+                    <span>Building responsive, accessible and structured websites.</span>
+                </article>
+                <article class="skill-card reveal">
+                    <p>02</p><div class="skill-icon">UI</div>
+                    <h3>UI &amp; Visual Design</h3>
+                    <span>Creating modern layouts with strong hierarchy and clarity.</span>
+                </article>
+                <article class="skill-card reveal">
+                    <p>03</p><div class="skill-icon">01</div>
+                    <h3>Problem Solving</h3>
+                    <span>Using logic and creativity to develop practical solutions.</span>
+                </article>
+            </div>
+
+            <div class="tech-list reveal" aria-label="Technologies">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                <span>Responsive Design</span><span>Communication</span>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="contact-card reveal">
+                <div class="contact-copy">
+                    <p class="eyebrow">Contact Me</p>
+                    <h2>Let's create<br><span>something great.</span></h2>
+                    <p>Have an opportunity, project, or idea? Send me a message and let's start a conversation.</p>
+                    <a class="contact-email" href="mailto:nzenweaku@example.com">
+                        nzenweaku@example.com <span>→</span>
+                    </a>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+                    <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+                    <label>Message<textarea name="message" rows="5" placeholder="Tell me about your project" required></textarea></label>
+                    <button class="button button-primary" type="submit">Send message <span>→</span></button>
+                    <p class="form-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="#home" aria-label="Back to home"><span class="brand-mark">NSM</span></a>
+        <p>© <span id="year"></span> Nzenweaku Sopuruchukwu Michael</p>
+        <a class="back-top" href="#home">Back to top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
