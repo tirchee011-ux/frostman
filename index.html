@@ -294,5 +294,167 @@
     updateClock();
     setInterval(updateClock, 1000);
   </script>
+
+  <!-- FROSTMAN CHESS GAME: APPENDED WITHOUT MODIFYING THE PAGE ABOVE -->
+  <section id="chess-game" aria-label="Chess game">
+    <style>
+      #chess-game { --cell: clamp(38px, 9vw, 72px); padding: 45px 20px 70px; text-align: center; background: #080b18; }
+      #chess-game h2 { color: #00d9ff; font-size: clamp(26px, 5vw, 36px); margin-bottom: 16px; }
+      #chess-status { min-height: 24px; margin-bottom: 14px; color: #b9c2d8; }
+      #chess-board { display: grid; grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell)); width: calc(var(--cell) * 8); margin: 0 auto 18px; border: 4px solid #263553; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+      .chess-square { width: var(--cell); height: var(--cell); border: 0; display: grid; place-items: center; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; font-size: calc(var(--cell) * .72); line-height: 1; cursor: pointer; user-select: none; }
+      .chess-square.light { background: #d7e3ec; color: #111827; }
+      .chess-square.dark { background: #5a7893; color: #111827; }
+      .chess-square.selected { outline: 4px solid #00d9ff; outline-offset: -4px; }
+      .chess-square.legal { box-shadow: inset 0 0 0 5px rgba(59,156,45,.85); }
+      .chess-square.in-check { background: #c94b58; }
+      #chess-reset { border: 0; border-radius: 24px; padding: 12px 24px; background: #00d9ff; color: #080b18; font-weight: bold; cursor: pointer; }
+    </style>
+    <h2>CHESS</h2>
+    <div id="chess-status" role="status">White to move</div>
+    <div id="chess-board" role="grid" aria-label="Chess board"></div>
+    <button id="chess-reset" type="button">Reset Game</button>
+    <script>
+      (() => {
+        const boardEl = document.getElementById("chess-board");
+        const statusEl = document.getElementById("chess-status");
+        const resetEl = document.getElementById("chess-reset");
+        const glyph = {
+          wK:"♔",wQ:"♕",wR:"♖",wB:"♗",wN:"♘",wP:"♙",
+          bK:"♚",bQ:"♛",bR:"♜",bB:"♝",bN:"♞",bP:"♟"
+        };
+        let board, turn, selected, legalMoves, gameOver;
+
+        function initialBoard() {
+          return [
+            ["bR","bN","bB","bQ","bK","bB","bN","bR"],
+            ["bP","bP","bP","bP","bP","bP","bP","bP"],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            ["wP","wP","wP","wP","wP","wP","wP","wP"],
+            ["wR","wN","wB","wQ","wK","wB","wN","wR"]
+          ];
+        }
+
+        function reset() {
+          board = initialBoard(); turn = "w"; selected = null; legalMoves = []; gameOver = false;
+          statusEl.textContent = "White to move"; render();
+        }
+
+        function copyBoard(source) { return source.map(row => row.slice()); }
+        function inBounds(r,c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+        function side(piece) { return piece ? piece[0] : null; }
+
+        function pieceMoves(r,c,fromBoard=board,ignoreKingSafety=false) {
+          const piece = fromBoard[r][c]; if (!piece) return [];
+          const color = piece[0], type = piece[1], moves = [];
+          const add = (rr,cc) => {
+            if (!inBounds(rr,cc)) return false;
+            const target = fromBoard[rr][cc];
+            if (!target) { moves.push([rr,cc]); return true; }
+            if (side(target) !== color) moves.push([rr,cc]);
+            return false;
+          };
+          if (type === "P") {
+            const dr = color === "w" ? -1 : 1, start = color === "w" ? 6 : 1;
+            if (inBounds(r+dr,c) && !fromBoard[r+dr][c]) {
+              moves.push([r+dr,c]);
+              if (r === start && !fromBoard[r+2*dr][c]) moves.push([r+2*dr,c]);
+            }
+            for (const dc of [-1,1]) {
+              const rr=r+dr, cc=c+dc;
+              if (inBounds(rr,cc) && fromBoard[rr][cc] && side(fromBoard[rr][cc]) !== color) moves.push([rr,cc]);
+            }
+          } else if (type === "N") {
+            for (const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) add(r+dr,c+dc);
+          } else if (type === "K") {
+            for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++) if (dr||dc) add(r+dr,c+dc);
+          } else {
+            const dirs = type === "R" ? [[-1,0],[1,0],[0,-1],[0,1]] : type === "B" ? [[-1,-1],[-1,1],[1,-1],[1,1]] : [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+            for (const [dr,dc] of dirs) for (let n=1;n<8;n++) if (!add(r+dr*n,c+dc*n)) break;
+          }
+
+          if (ignoreKingSafety) return moves;
+          return moves.filter(([rr,cc]) => {
+            const test = copyBoard(fromBoard); test[rr][cc]=test[r][c]; test[r][c]=null;
+            return !isInCheck(color,test);
+          });
+        }
+
+        function findKing(color,fromBoard=board) {
+          for (let r=0;r<8;r++) for (let c=0;c<8;c++) if (fromBoard[r][c] === color+"K") return [r,c];
+          return null;
+        }
+
+        function isSquareAttacked(r,c,byColor,fromBoard) {
+          for (let rr=0;rr<8;rr++) for (let cc=0;cc<8;cc++) {
+            const piece=fromBoard[rr][cc];
+            if (piece && piece[0]===byColor) {
+              if (piece[1] === "P") {
+                const dr=byColor==="w"?-1:1;
+                if (rr+dr===r && (cc-1===c || cc+1===c)) return true;
+              } else if (pieceMoves(rr,cc,fromBoard,true).some(([mr,mc])=>mr===r&&mc===c)) return true;
+            }
+          }
+          return false;
+        }
+
+        function isInCheck(color,fromBoard=board) {
+          const king=findKing(color,fromBoard); if (!king) return true;
+          return isSquareAttacked(king[0],king[1],color==="w"?"b":"w",fromBoard);
+        }
+
+        function hasAnyMove(color) {
+          for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
+            if (board[r][c] && board[r][c][0]===color && pieceMoves(r,c).length) return true;
+          }
+          return false;
+        }
+
+        function render() {
+          boardEl.innerHTML="";
+          const checkedKing=findKing(turn);
+          const kingInCheck=isInCheck(turn);
+          for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
+            const square=document.createElement("button");
+            square.type="button"; square.className=`chess-square ${(r+c)%2?"dark":"light"}`;
+            square.setAttribute("role","gridcell"); square.setAttribute("aria-label",`Square ${String.fromCharCode(97+c)}${8-r}`);
+            if (selected && selected[0]===r && selected[1]===c) square.classList.add("selected");
+            if (legalMoves.some(([rr,cc])=>rr===r&&cc===c)) square.classList.add("legal");
+            if (kingInCheck && checkedKing && checkedKing[0]===r && checkedKing[1]===c) square.classList.add("in-check");
+            if (board[r][c]) square.textContent=glyph[board[r][c]];
+            square.addEventListener("click",()=>clickSquare(r,c)); boardEl.appendChild(square);
+          }
+          if (!gameOver) {
+            const name=turn==="w"?"White":"Black";
+            statusEl.textContent=isInCheck(turn)?`${name} is in check — ${name} to move`:`${name} to move`;
+          }
+        }
+
+        function clickSquare(r,c) {
+          if (gameOver) return;
+          const piece=board[r][c];
+          if (selected) {
+            const move=legalMoves.find(([rr,cc])=>rr===r&&cc===c);
+            if (move) {
+              const [sr,sc]=selected; const moving=board[sr][sc]; board[r][c]=moving; board[sr][sc]=null;
+              if (moving[1]==="P" && (r===0 || r===7)) board[r][c]=moving[0]+"Q";
+              selected=null; legalMoves=[]; turn=turn==="w"?"b":"w";
+              if (isInCheck(turn) && !hasAnyMove(turn)) { gameOver=true; statusEl.textContent=`Checkmate — ${turn==="w"?"Black":"White"} wins!`; }
+              else if (!isInCheck(turn) && !hasAnyMove(turn)) { gameOver=true; statusEl.textContent="Stalemate — Draw"; }
+              render(); return;
+            }
+          }
+          if (piece && piece[0]===turn) { selected=[r,c]; legalMoves=pieceMoves(r,c); }
+          else { selected=null; legalMoves=[]; }
+          render();
+        }
+
+        resetEl.addEventListener("click",reset); reset();
+      })();
+    </script>
+  </section>
 </body>
 </html>
