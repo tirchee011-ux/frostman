@@ -9,6 +9,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-clock { display: inline-flex; flex-direction: column; gap: 6px; margin-top: 24px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.035); }
+        .contact-clock-label { color: #85879c; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
+        #clock-time { color: #69b4ff; font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        #clock-date { color: #aaaabd; font-size: 13px; }
+        .contact-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .contact-option { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.035); color: #f7f7fb; font-size: 13px; font-weight: 700; transition: transform .2s, border-color .2s, background .2s; }
+        .contact-option:hover, .contact-option:focus-visible { transform: translateY(-2px); border-color: #69b4ff; background: rgba(105,180,255,.09); }
+        .contact-option:focus-visible { outline: 2px solid #69b4ff; outline-offset: 3px; }
+        .contact-option svg { width: 18px; height: 18px; fill: none; stroke: #69b4ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 420px) { .contact-options { flex-direction: column; align-items: stretch; } }
+    </style>
 </head>
 <body>
     <div class="page-glow glow-one" aria-hidden="true"></div>
@@ -51,7 +63,7 @@
                 </div>
                 <div class="hero-socials" aria-label="Social links">
                     <a href="https://github.com/tirchee011-ux" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="mailto:nzenweaku@example.com">Email</a>
+                    <a href="mailto:andrewsopurumike2011@gmail.com">Email</a>
                 </div>
             </div>
 
@@ -130,9 +142,28 @@
                     <p class="eyebrow">Contact Me</p>
                     <h2>Let's create<br><span>something great.</span></h2>
                     <p>Have an opportunity, project, or idea? Send me a message and let's start a conversation.</p>
-                    <a class="contact-email" href="mailto:nzenweaku@example.com">
-                        nzenweaku@example.com <span>→</span>
+                    <a class="contact-email" href="mailto:andrewsopurumike2011@gmail.com">
+                        andrewsopurumike2011@gmail.com <span>→</span>
                     </a>
+                    <div class="contact-options" aria-label="Contact options">
+                        <a class="contact-option" href="tel:+2348160735679" aria-label="Call 08160735679">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg>
+                            <span>Phone</span>
+                        </a>
+                        <a class="contact-option" href="mailto:andrewsopurumike2011@gmail.com" aria-label="Email Andrews">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <span>Gmail</span>
+                        </a>
+                        <a class="contact-option" href="https://wa.me/2348160735679" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp chat">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.57 7.46L3 20l1.04-5.19A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4l1-1 2 1c-.2 1-1 2-2 2-3.5-.5-6.5-3.5-7-7 0-1 1-1.8 2-2l1 2-1 1Z"/></svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                    <div class="contact-clock" role="timer" aria-label="Your local time">
+                        <span class="contact-clock-label">YOUR LOCAL TIME</span>
+                        <time id="clock-time">--:--:--</time>
+                        <span id="clock-date">Loading date...</span>
+                    </div>
                 </div>
 
                 <form class="contact-form" id="contactForm">
@@ -155,4 +186,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
