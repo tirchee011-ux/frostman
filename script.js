@@ -185,7 +185,41 @@ if (quizRestart) {
 }
 
 if (quizQuestion) renderQuizQuestion();
+<article class="game-panel reveal" aria-labelledby="ttt-title">
+    <h3 id="ttt-title">Tic-Tac-Toe</h3>
+    <p class="game-description">Play against the computer or challenge a friend.</p>
 
+    <div class="ttt-mode-row">
+        <label for="ttt-mode">Game mode</label>
+        <select id="ttt-mode">
+            <option value="computer">Player vs Computer</option>
+            <option value="player">Player vs Player</option>
+        </select>
+    </div>
+
+    <div class="ttt-scoreboard" aria-label="Tic-Tac-Toe scoreboard">
+        <div class="ttt-score">
+            <span class="ttt-score-label" id="ttt-x-label">You (X)</span>
+            <span class="ttt-score-value" id="ttt-x-score">0</span>
+        </div>
+        <div class="ttt-score">
+            <span class="ttt-score-label">Draws</span>
+            <span class="ttt-score-value" id="ttt-draw-score">0</span>
+        </div>
+        <div class="ttt-score">
+            <span class="ttt-score-label" id="ttt-o-label">Computer (O)</span>
+            <span class="ttt-score-value" id="ttt-o-score">0</span>
+        </div>
+    </div>
+
+    <p class="game-status" id="ttt-status" aria-live="polite">Your turn — X</p>
+    <div class="ttt-board" id="ttt-board" role="group" aria-label="Tic-Tac-Toe board"></div>
+
+    <div class="game-actions">
+        <button class="game-button" id="ttt-restart" type="button">Restart round</button>
+        <button class="game-button" id="ttt-reset-scores" type="button">Reset scores</button>
+    </div>
+</article>
 const chessSymbols = {
     wr: '♖', wn: '♘', wb: '♗', wq: '♕', wk: '♔', wp: '♙',
     br: '♜', bn: '♞', bb: '♝', bq: '♛', bk: '♚', bp: '♟'
