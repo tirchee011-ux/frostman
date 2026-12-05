@@ -3,15 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frostman — Chess</title>
+  <title>Frostman</title>
 
   <style>
-    :root {
-      --dark: #769656;
-      --light: #eeeed2;
-      --orange: #f59e0b;
-    }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
@@ -94,95 +88,64 @@
 
     .card p { color: #3b9c2d; }
 
-    .chess-section {
-      padding: 45px 20px 60px;
+    .tic-tac-toe {
+      padding: 45px 20px;
       text-align: center;
     }
 
-    .chess-section h2 {
+    .tic-tac-toe h2 {
       color: #00d9ff;
       font-size: clamp(26px, 5vw, 36px);
-      margin-bottom: 25px;
+      margin-bottom: 15px;
     }
 
-    .chess-game {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      align-items: flex-start;
-      text-align: left;
+    .game-status {
+      margin-bottom: 20px;
+      color: #b9c2d8;
+      font-size: 18px;
     }
 
-    #board {
+    .board {
       display: grid;
-      grid-template-columns: repeat(8, 64px);
-      border: 8px solid #3f2d20;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, .45);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: min(300px, 90vw);
+      margin: 0 auto;
     }
 
-    .square {
-      width: 64px;
-      height: 64px;
-      border: 0;
-      padding: 0;
+    .cell {
       display: grid;
       place-items: center;
-      font-family: "Segoe UI Symbol", "Arial Unicode MS", serif;
-      font-size: 48px;
-      line-height: 1;
+      aspect-ratio: 1;
+      border: 1px solid #263553;
+      border-radius: 12px;
+      background: #131a30;
+      color: #00d9ff;
+      font-size: clamp(42px, 12vw, 64px);
+      font-weight: bold;
       cursor: pointer;
-      position: relative;
     }
 
-    .light { background: var(--light); }
-    .dark { background: var(--dark); }
-
-    .selected {
-      box-shadow: inset 0 0 0 5px var(--orange);
+    .cell:hover:enabled {
+      background: #18243b;
+      border-color: #00d9ff;
     }
 
-    .valid::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: rgba(245, 158, 11, .9);
+    .cell:focus-visible,
+    .restart-btn:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
     }
 
-    .capture::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border-radius: 50%;
-      border: 5px solid rgba(245, 158, 11, .9);
-    }
+    .cell.player-o { color: #b9c2d8; }
 
-    .chess-panel {
-      width: 190px;
-      padding: 18px;
-      border-radius: 10px;
-      background: #1f2937;
-    }
-
-    .chess-panel small {
-      color: #9ca3af;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    #status {
-      min-height: 52px;
-      margin: 8px 0 16px;
-      font-size: 20px;
-    }
-
-    button.reset {
-      width: 100%;
-      padding: 12px;
-      border: 0;
-      border-radius: 6px;
-      background: var(--orange);
+    .restart-btn {
+      margin-top: 20px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 25px;
+      background: #00d9ff;
+      color: #080b18;
       font-weight: bold;
       cursor: pointer;
     }
@@ -275,51 +238,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 720px) {
-      .chess-game {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      #board {
-        grid-template-columns: repeat(8, 11.5vw);
-        border-width: 5px;
-      }
-
-      .square {
-        width: 11.5vw;
-        height: 11.5vw;
-        font-size: 8.5vw;
-      }
-
-      .chess-panel {
-        width: min(92vw, 500px);
-      }
-    }
-
     @media (max-width: 480px) {
-      header {
-        align-items: center;
-        padding-right: 20px;
-        padding-left: 20px;
-      }
-
-      nav a {
-        margin-left: 10px;
-        font-size: 12px;
-      }
-
+      header { align-items: center; padding-right: 20px; padding-left: 20px; }
+      nav a { margin-left: 8px; font-size: 11px; }
       .logo { font-size: 22px; }
-
-      .contact-section {
-        padding-right: 20px;
-        padding-left: 20px;
-      }
-
-      .contact-link {
-        width: 100%;
-        max-width: 320px;
-      }
+      .contact-section { padding-right: 20px; padding-left: 20px; }
+      .contact-link { width: 100%; max-width: 320px; }
     }
   </style>
 </head>
@@ -330,7 +254,7 @@
     <nav>
       <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
-      <a href="#chess">CHESS</a>
+      <a href="#tic-tac-toe">GAME</a>
       <a href="#contact">CONTACT</a>
     </nav>
   </header>
@@ -352,16 +276,23 @@
     </div>
   </section>
 
-  <section class="chess-section" id="chess">
-    <h2>PLAY CHESS</h2>
-    <main class="chess-game">
-      <div id="board" aria-label="Chess board"></div>
-      <aside class="chess-panel">
-        <small>Current turn</small>
-        <h2 id="status">White to move</h2>
-        <button class="reset" id="reset">New Game</button>
-      </aside>
-    </main>
+  <section class="tic-tac-toe" id="tic-tac-toe">
+    <h2>TIC TAC TOE</h2>
+    <div class="game-status" id="game-status" aria-live="polite">Player X's turn</div>
+
+    <div class="board" role="group" aria-label="Tic-tac-toe board">
+      <button class="cell" type="button" data-index="0" aria-label="Top left"></button>
+      <button class="cell" type="button" data-index="1" aria-label="Top center"></button>
+      <button class="cell" type="button" data-index="2" aria-label="Top right"></button>
+      <button class="cell" type="button" data-index="3" aria-label="Middle left"></button>
+      <button class="cell" type="button" data-index="4" aria-label="Middle center"></button>
+      <button class="cell" type="button" data-index="5" aria-label="Middle right"></button>
+      <button class="cell" type="button" data-index="6" aria-label="Bottom left"></button>
+      <button class="cell" type="button" data-index="7" aria-label="Bottom center"></button>
+      <button class="cell" type="button" data-index="8" aria-label="Bottom right"></button>
+    </div>
+
+    <button class="restart-btn" id="restart-btn" type="button">Restart Game</button>
   </section>
 
   <section class="contact-section" id="contact">
@@ -425,295 +356,80 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    const symbols = {
-      wr: "♖", wn: "♘", wb: "♗", wq: "♕", wk: "♔", wp: "♙",
-      br: "♜", bn: "♞", bb: "♝", bq: "♛", bk: "♚", bp: "♟"
-    };
+    const cells = document.querySelectorAll(".cell");
+    const gameStatus = document.getElementById("game-status");
+    const restartButton = document.getElementById("restart-btn");
 
-    let board, turn, selected, enPassant;
+    let currentPlayer = "X";
+    let gameBoard = Array(9).fill("");
+    let gameActive = true;
 
-    function startGame() {
-      board = [
-        ["br", "bn", "bb", "bq", "bk", "bb", "bn", "br"],
-        ["bp", "bp", "bp", "bp", "bp", "bp", "bp", "bp"],
-        ["", "", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", "", ""],
-        ["wp", "wp", "wp", "wp", "wp", "wp", "wp", "wp"],
-        ["wr", "wn", "wb", "wq", "wk", "wb", "wn", "wr"]
-      ];
-      turn = "w";
-      selected = null;
-      enPassant = null;
-      render();
-    }
+    const winningPatterns = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
 
-    function color(piece) { return piece ? piece[0] : ""; }
-    function type(piece) { return piece ? piece[1] : ""; }
-    function clone() { return board.map(row => row.slice()); }
-    function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+    function handleCellClick(event) {
+      const cell = event.currentTarget;
+      const index = Number(cell.dataset.index);
 
-    function findKing(testBoard, side) {
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (testBoard[r][c] === side + "k") return [r, c];
-        }
-      }
-      return null;
-    }
+      if (!gameActive || gameBoard[index] !== "") return;
 
-    function attacked(testBoard, r, c, bySide) {
-      for (let rr = 0; rr < 8; rr++) {
-        for (let cc = 0; cc < 8; cc++) {
-          const piece = testBoard[rr][cc];
-          if (color(piece) !== bySide) continue;
+      gameBoard[index] = currentPlayer;
+      cell.textContent = currentPlayer;
+      cell.setAttribute("aria-label", `${cell.getAttribute("aria-label")}: ${currentPlayer}`);
+      cell.disabled = true;
 
-          const t = type(piece);
-          const dr = r - rr;
-          const dc = c - cc;
-          const ar = Math.abs(dr);
-          const ac = Math.abs(dc);
-
-          if (t === "p") {
-            const dir = bySide === "w" ? -1 : 1;
-            if (dr === dir && ac === 1) return true;
-          } else if (t === "n") {
-            if ((ar === 2 && ac === 1) || (ar === 1 && ac === 2)) return true;
-          } else if (t === "k") {
-            if (Math.max(ar, ac) === 1) return true;
-          } else if (t === "b" || t === "r" || t === "q") {
-            const diagonal = ar === ac;
-            const straight = dr === 0 || dc === 0;
-
-            if (!(
-              (t === "b" && diagonal) ||
-              (t === "r" && straight) ||
-              (t === "q" && (diagonal || straight))
-            )) continue;
-
-            const sr = Math.sign(dr);
-            const sc = Math.sign(dc);
-            let y = rr + sr;
-            let x = cc + sc;
-            let clear = true;
-
-            while (y !== r || x !== c) {
-              if (testBoard[y][x]) {
-                clear = false;
-                break;
-              }
-              y += sr;
-              x += sc;
-            }
-
-            if (clear) return true;
-          }
-        }
-      }
-      return false;
-    }
-
-    function inCheck(testBoard, side) {
-      const king = findKing(testBoard, side);
-      return king
-        ? attacked(testBoard, king[0], king[1], side === "w" ? "b" : "w")
-        : true;
-    }
-
-    function pseudoMoves(r, c, testBoard = board) {
-      const piece = testBoard[r][c];
-      if (!piece) return [];
-
-      const side = color(piece);
-      const t = type(piece);
-      const moves = [];
-
-      const add = (rr, cc, extra = {}) => {
-        if (!inBounds(rr, cc)) return;
-        const target = testBoard[rr][cc];
-        if (!target || color(target) !== side) {
-          moves.push({ r: rr, c: cc, ...extra });
-        }
-      };
-
-      if (t === "p") {
-        const dir = side === "w" ? -1 : 1;
-
-        if (inBounds(r + dir, c) && !testBoard[r + dir][c]) {
-          add(r + dir, c);
-          const start = side === "w" ? 6 : 1;
-          if (r === start && !testBoard[r + 2 * dir][c]) {
-            add(r + 2 * dir, c, { double: true });
-          }
-        }
-
-        for (const dc of [-1, 1]) {
-          const rr = r + dir;
-          const cc = c + dc;
-          if (!inBounds(rr, cc)) continue;
-
-          if (testBoard[rr][cc] && color(testBoard[rr][cc]) !== side) {
-            add(rr, cc);
-          }
-
-          if (enPassant && enPassant.r === rr && enPassant.c === cc) {
-            add(rr, cc, { enPassant: true });
-          }
-        }
-      } else if (t === "n") {
-        for (const [dr, dc] of [
-          [-2, -1], [-2, 1], [-1, -2], [-1, 2],
-          [1, -2], [1, 2], [2, -1], [2, 1]
-        ]) {
-          add(r + dr, c + dc);
-        }
-      } else if (t === "b" || t === "r" || t === "q") {
-        const dirs = [];
-
-        if (t === "b" || t === "q") {
-          dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);
-        }
-
-        if (t === "r" || t === "q") {
-          dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);
-        }
-
-        for (const [dr, dc] of dirs) {
-          let rr = r + dr;
-          let cc = c + dc;
-
-          while (inBounds(rr, cc)) {
-            if (!testBoard[rr][cc]) {
-              add(rr, cc);
-            } else {
-              if (color(testBoard[rr][cc]) !== side) add(rr, cc);
-              break;
-            }
-            rr += dr;
-            cc += dc;
-          }
-        }
-      } else if (t === "k") {
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            if (dr || dc) add(r + dr, c + dc);
-          }
-        }
+      if (currentPlayer === "O") {
+        cell.classList.add("player-o");
       }
 
-      return moves;
+      const hasWinner = winningPatterns.some(pattern =>
+        pattern.every(position => gameBoard[position] === currentPlayer)
+      );
+
+      if (hasWinner) {
+        gameStatus.textContent = `Player ${currentPlayer} wins!`;
+        gameActive = false;
+        return;
+      }
+
+      if (gameBoard.every(value => value !== "")) {
+        gameStatus.textContent = "It's a draw!";
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      gameStatus.textContent = `Player ${currentPlayer}'s turn`;
     }
 
-    function legalMoves(r, c) {
-      const side = color(board[r][c]);
+    function restartGame() {
+      currentPlayer = "X";
+      gameBoard = Array(9).fill("");
+      gameActive = true;
+      gameStatus.textContent = "Player X's turn";
 
-      return pseudoMoves(r, c).filter(move => {
-        const test = clone();
-        const piece = test[r][c];
-        test[move.r][move.c] = piece;
-        test[r][c] = "";
-        if (move.enPassant) test[r][move.c] = "";
-        return !inCheck(test, side);
+      cells.forEach((cell, index) => {
+        cell.textContent = "";
+        cell.disabled = false;
+        cell.classList.remove("player-o");
+
+        const labels = [
+          "Top left", "Top center", "Top right",
+          "Middle left", "Middle center", "Middle right",
+          "Bottom left", "Bottom center", "Bottom right"
+        ];
+        cell.setAttribute("aria-label", labels[index]);
       });
     }
 
-    function hasAnyLegalMove(side) {
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (color(board[r][c]) === side && legalMoves(r, c).length) {
-            return true;
-          }
-        }
-      }
-      return false;
-    }
+    cells.forEach(cell => {
+      cell.addEventListener("click", handleCellClick);
+    });
 
-    function makeMove(fromR, fromC, move) {
-      const piece = board[fromR][fromC];
-      board[move.r][move.c] = piece;
-      board[fromR][fromC] = "";
-
-      if (move.enPassant) board[fromR][move.c] = "";
-
-      if (type(piece) === "p" && (move.r === 0 || move.r === 7)) {
-        board[move.r][move.c] = color(piece) + "q";
-      }
-
-      enPassant = move.double
-        ? { r: (fromR + move.r) / 2, c: fromC }
-        : null;
-
-      turn = turn === "w" ? "b" : "w";
-      selected = null;
-      render();
-    }
-
-    function render() {
-      const boardElement = document.getElementById("board");
-      boardElement.innerHTML = "";
-
-      let valid = [];
-      if (selected) valid = legalMoves(selected.r, selected.c);
-
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          const square = document.createElement("button");
-          square.className = "square " + ((r + c) % 2 ? "dark" : "light");
-          square.setAttribute("aria-label", `Square ${r + 1}, ${c + 1}`);
-
-          if (selected && selected.r === r && selected.c === c) {
-            square.classList.add("selected");
-          }
-
-          const move = valid.find(m => m.r === r && m.c === c);
-          if (move) square.classList.add(board[r][c] ? "capture" : "valid");
-
-          if (board[r][c]) square.textContent = symbols[board[r][c]];
-          square.onclick = () => clickSquare(r, c);
-          boardElement.appendChild(square);
-        }
-      }
-
-      const checked = inCheck(board, turn);
-      const movesExist = hasAnyLegalMove(turn);
-      let text = (turn === "w" ? "White" : "Black") + " to move";
-
-      if (!movesExist) {
-        text = checked
-          ? "Checkmate — " + (turn === "w" ? "Black" : "White") + " wins"
-          : "Stalemate";
-      } else if (checked) {
-        text = (turn === "w" ? "White" : "Black") + " is in check";
-      }
-
-      document.getElementById("status").textContent = text;
-    }
-
-    function clickSquare(r, c) {
-      const piece = board[r][c];
-
-      if (selected) {
-        const move = legalMoves(selected.r, selected.c)
-          .find(m => m.r === r && m.c === c);
-
-        if (move) {
-          makeMove(selected.r, selected.c, move);
-          return;
-        }
-      }
-
-      if (piece && color(piece) === turn) {
-        selected = { r, c };
-      } else {
-        selected = null;
-      }
-
-      render();
-    }
-
-    document.getElementById("reset").onclick = startGame;
-    startGame();
+    restartButton.addEventListener("click", restartGame);
   </script>
 </body>
 </html>
