@@ -86,7 +86,36 @@ const quizQuestions = [
         answer: 'Azimuthal quantum number (ℓ)',
         explanation: 'The azimuthal, or angular-momentum, quantum number ℓ determines an orbital’s subshell and shape (s, p, d, or f).'
     },
+    {    {
+        question: 'What is the SI unit of electric charge?',
+        options: ['Ampere', 'Volt', 'Coulomb', 'Ohm'],
+        answer: 'Coulomb',
+        explanation: 'The coulomb (C) is the SI unit of electric charge.'
+    },
     {
+        question: 'Which organelle is primarily responsible for ATP production in eukaryotic cells?',
+        options: ['Nucleus', 'Golgi apparatus', 'Mitochondrion', 'Lysosome'],
+        answer: 'Mitochondrion',
+        explanation: 'Mitochondria generate most cellular ATP through aerobic respiration.'
+    },
+    {
+        question: 'What is the derivative of ln(x)?',
+        options: ['1/x', 'x', 'e^x', 'ln(x)/x'],
+        answer: '1/x',
+        explanation: 'For x > 0, the derivative of the natural logarithm ln(x) is 1/x.'
+    },
+    {
+        question: 'Which element has the chemical symbol Fe?',
+        options: ['Fluorine', 'Iron', 'Francium', 'Fermium'],
+        answer: 'Iron',
+        explanation: 'Fe is the chemical symbol for iron.'
+    },
+    {
+        question: 'What does the slope of a position-versus-time graph represent?',
+        options: ['Acceleration', 'Velocity', 'Force', 'Displacement'],
+        answer: 'Velocity',
+        explanation: 'The slope of a position-versus-time graph is velocity.'
+    }
         question: 'A population is in Hardy–Weinberg equilibrium with allele frequencies p = 0.7 and q = 0.3. What fraction is expected to be heterozygous?',
         options: ['0.09', '0.21', '0.42', '0.49'],
         answer: '0.42',
