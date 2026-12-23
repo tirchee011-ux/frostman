@@ -92,6 +92,24 @@
         @keyframes holiday-fall { to { transform: translateY(105vh); opacity: 0; } }
         @media (max-width: 760px) { .holiday-section { padding-top: 80px; padding-bottom: 80px; } }
         @media (prefers-reduced-motion: reduce) { .holiday-tree, .holiday-lights span, .holiday-snowflake { animation: none !important; } }
+
+        #gaming-news { background: #080b16; color: white; padding: 55px 18px; font-family: Arial, sans-serif; }
+        .news-container { max-width: 1100px; margin: auto; text-align: center; }
+        #gaming-news h2 { color: #00eaff; font-size: 30px; }
+        .news-subtitle { color: #aaa; margin-bottom: 25px; }
+        #newsSearch { width: 90%; max-width: 500px; padding: 14px; border-radius: 8px; border: 1px solid #00eaff; background: #151b2d; color: white; margin-bottom: 20px; }
+        .news-filters { margin-bottom: 25px; }
+        .news-filters button { padding: 10px 16px; margin: 5px; background: #151b2d; color: #00eaff; border: 1px solid #00eaff; border-radius: 6px; cursor: pointer; }
+        .news-filters button:hover { background: #00eaff; color: #080b16; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; text-align: left; }
+        .news-card { background: #151b2d; padding: 20px; border-radius: 12px; border: 1px solid #263653; }
+        .news-card h3 { color: #00eaff; }
+        .news-card p { color: #bbb; line-height: 1.6; }
+        .news-card button { background: #00eaff; color: #080b16; padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        #newsModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #151b2d; color: white; padding: 25px; border-radius: 12px; max-width: 500px; width: 100%; text-align: left; }
+        .modal-content h3 { color: #00eaff; }
+        .modal-content button { background: #00eaff; padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -152,6 +170,30 @@
                 </article>
             </div>
         </section>
+
+        <!-- MICHAEL GAMING NEWS SECTION -->
+        <section id="gaming-news">
+            <div class="news-container">
+                <h2>🎮 MICHAEL GAMING NEWS</h2>
+                <p class="news-subtitle">Your latest updates from the gaming world.</p>
+                <input type="text" id="newsSearch" placeholder="Search gaming news..." oninput="filterNews()">
+                <div class="news-filters">
+                    <button onclick="setCategory('All')">All</button>
+                    <button onclick="setCategory('GTA')">GTA</button>
+                    <button onclick="setCategory('Mobile')">Mobile</button>
+                    <button onclick="setCategory('PC')">PC</button>
+                    <button onclick="setCategory('Football')">Football</button>
+                </div>
+                <div id="newsGrid" class="news-grid"></div>
+            </div>
+        </section>
+        <div id="newsModal">
+            <div class="modal-content">
+                <h3 id="modalTitle"></h3>
+                <p id="modalText"></p>
+                <button onclick="closeNews()">Close</button>
+            </div>
+        </div>
 
         <section class="section contact" id="contact">
             <div class="contact-card reveal">
@@ -324,6 +366,102 @@
             addHolidayTransaction('Demo Transfer', amount, false);
             alert('Demo transfer successful! No real money was transferred.');
         });
+    </script>
+    <script>
+        const newsArticles = [
+            {
+                title: "GTA VI: Everything We Know",
+                category: "GTA",
+                description: "Explore the latest publicly announced information about Grand Theft Auto VI.",
+                details: "Grand Theft Auto VI is an upcoming open-world action-adventure game from Rockstar Games. Visit Rockstar's official website for announcements."
+            },
+            {
+                title: "Best Android Gaming Trends",
+                category: "Mobile",
+                description: "Discover exciting developments in mobile gaming.",
+                details: "Mobile gaming continues to grow with better graphics, multiplayer experiences and cloud gaming technology."
+            },
+            {
+                title: "PC Gaming Updates",
+                category: "PC",
+                description: "Discover new developments in PC gaming.",
+                details: "PC gaming offers a wide range of experiences, from competitive games to open-world adventures."
+            },
+            {
+                title: "Football Gaming News",
+                category: "Football",
+                description: "Stay updated on football gaming.",
+                details: "Football games continue to introduce new teams, players and gameplay improvements."
+            },
+            {
+                title: "Gaming Technology",
+                category: "PC",
+                description: "Discover technology shaping the future of gaming.",
+                details: "New graphics technologies and faster hardware are changing how games look and perform."
+            },
+            {
+                title: "Mobile Multiplayer Games",
+                category: "Mobile",
+                description: "Explore exciting multiplayer experiences.",
+                details: "Mobile multiplayer games let players compete and cooperate with friends online."
+            }
+        ];
+
+        let currentCategory = "All";
+
+        function displayNews() {
+            const grid = document.getElementById("newsGrid");
+            const search = document.getElementById("newsSearch").value.toLowerCase();
+            const filtered = newsArticles.filter(article => {
+                const matchesCategory = currentCategory === "All" || article.category === currentCategory;
+                const matchesSearch = article.title.toLowerCase().includes(search) ||
+                    article.description.toLowerCase().includes(search);
+                return matchesCategory && matchesSearch;
+            });
+
+            grid.innerHTML = "";
+            if (filtered.length === 0) {
+                grid.innerHTML = "<p>No articles found.</p>";
+                return;
+            }
+
+            filtered.forEach(article => {
+                const card = document.createElement("div");
+                card.className = "news-card";
+                const heading = document.createElement("h3");
+                heading.textContent = article.title;
+                const category = document.createElement("p");
+                category.textContent = "Category: " + article.category;
+                const description = document.createElement("p");
+                description.textContent = article.description;
+                const button = document.createElement("button");
+                button.textContent = "Read More";
+                button.addEventListener("click", () => openNews(article));
+                card.append(heading, category, description, button);
+                grid.appendChild(card);
+            });
+        }
+
+        function setCategory(category) {
+            currentCategory = category;
+            displayNews();
+        }
+
+        function filterNews() {
+            displayNews();
+        }
+
+        function openNews(article) {
+            document.getElementById("modalTitle").textContent = article.title;
+            document.getElementById("modalText").textContent = article.details;
+            document.getElementById("newsModal").style.display = "flex";
+        }
+
+        function closeNews() {
+            document.getElementById("newsModal").style.display = "none";
+        }
+
+        displayNews();
     </script>
 </body>
 </html>
