@@ -110,6 +110,37 @@
         .modal-content { background: #151b2d; color: white; padding: 25px; border-radius: 12px; max-width: 500px; width: 100%; text-align: left; }
         .modal-content h3 { color: #00eaff; }
         .modal-content button { background: #00eaff; padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; }
+
+        #live-news { padding: 55px 18px; background: #080e1b; color: #fff; font-family: Arial, sans-serif; }
+        .live-news-shell { max-width: 1100px; margin: auto; }
+        .live-news-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; }
+        .live-news-heading h2 { color: #38bdf8; font-size: 30px; }
+        .live-news-indicator { color: #ff5555; font-weight: 700; }
+        .live-news-indicator span { animation: live-news-blink 1s infinite; }
+        @keyframes live-news-blink { 50% { opacity: .2; } }
+        .live-news-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .live-news-tabs button, .live-news-refresh { padding: 12px 18px; border: 1px solid #344761; border-radius: 9px; background: #1d2c45; color: #fff; cursor: pointer; font-size: 14px; }
+        .live-news-tabs button[aria-pressed="true"], .live-news-tabs button:hover, .live-news-refresh:hover { border-color: #0284c7; background: #0284c7; }
+        .live-news-tabs button:focus-visible, .live-news-refresh:focus-visible, .live-news-search:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+        .live-news-refresh:disabled { opacity: .6; cursor: not-allowed; }
+        .live-news-search-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        .live-news-search { flex: 1; min-width: 0; padding: 14px; border: 1px solid #344761; border-radius: 9px; background: #111c30; color: #fff; font-size: 15px; }
+        .live-news-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; color: #9caec4; font-size: 13px; }
+        .live-news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 17px; }
+        .live-news-card { overflow-wrap: anywhere; padding: 20px; border: 1px solid #293951; border-radius: 13px; background: #111c30; transition: transform .3s, border-color .3s; }
+        .live-news-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+        .live-news-card-source { margin-bottom: 12px; color: #38bdf8; font-size: 12px; font-weight: 700; }
+        .live-news-card h3 { margin-bottom: 12px; font-size: 17px; line-height: 1.5; }
+        .live-news-card-date { margin-bottom: 15px; color: #94a3b8; font-size: 12px; }
+        .live-news-card a { color: #38bdf8; font-weight: 700; text-decoration: none; }
+        .live-news-card a:hover { text-decoration: underline; }
+        .live-news-message { grid-column: 1 / -1; padding: 35px 10px; color: #aab5c5; text-align: center; }
+        @media (max-width: 600px) {
+            .live-news-heading h2 { font-size: 24px; }
+            .live-news-search-row { flex-direction: column; }
+            .live-news-tabs button { flex: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) { .live-news-indicator span { animation: none; } .live-news-card { transition: none; } }
     </style>
 </head>
 <body>
@@ -194,6 +225,31 @@
                 <button onclick="closeNews()">Close</button>
             </div>
         </div>
+
+        <section id="live-news" aria-labelledby="live-news-title">
+            <div class="live-news-shell">
+                <div class="live-news-heading">
+                    <h2 id="live-news-title">🌍 LIVE NEWS</h2>
+                    <div class="live-news-indicator"><span aria-hidden="true">●</span> NEWS UPDATES</div>
+                </div>
+                <div class="live-news-tabs" aria-label="News categories">
+                    <button type="button" data-live-category="nigeria" aria-pressed="true">🇳🇬 Nigeria</button>
+                    <button type="button" data-live-category="world" aria-pressed="false">🌍 World</button>
+                    <button type="button" data-live-category="sports" aria-pressed="false">⚽ Sports</button>
+                </div>
+                <div class="live-news-search-row">
+                    <input class="live-news-search" type="search" data-live-search placeholder="🔎 Search headlines..." aria-label="Search news headlines">
+                    <button class="live-news-refresh" type="button" data-live-refresh>↻ Refresh</button>
+                </div>
+                <div class="live-news-info">
+                    <span data-live-status role="status">Connecting to news feeds...</span>
+                    <span data-live-updated>Waiting for updates</span>
+                </div>
+                <div class="live-news-grid" data-live-grid aria-live="polite">
+                    <div class="live-news-message">Loading latest news...</div>
+                </div>
+            </div>
+        </section>
 
         <section class="section contact" id="contact">
             <div class="contact-card reveal">
@@ -462,6 +518,139 @@
         }
 
         displayNews();
+    </script>
+    <script>
+        (() => {
+            const feeds = {
+                nigeria: "https://news.google.com/rss/search?q=Nigeria&hl=en-NG&gl=NG&ceid=NG:en",
+                world: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+                sports: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en"
+            };
+            const container = document.querySelector("[data-live-grid]");
+            const statusText = document.querySelector("[data-live-status]");
+            const updatedText = document.querySelector("[data-live-updated]");
+            const searchInput = document.querySelector("[data-live-search]");
+            const refreshButton = document.querySelector("[data-live-refresh]");
+            const categoryButtons = document.querySelectorAll("[data-live-category]");
+            let currentCategory = "nigeria";
+            let allNews = [];
+            let requestNumber = 0;
+
+            function showMessage(message) {
+                const element = document.createElement("div");
+                element.className = "live-news-message";
+                element.textContent = message;
+                container.replaceChildren(element);
+            }
+
+            function displayNews() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                const filteredNews = allNews.filter(item => {
+                    const title = (item.title || "").toLowerCase();
+                    const source = (item.author || "").toLowerCase();
+                    return title.includes(searchTerm) || source.includes(searchTerm);
+                });
+
+                container.replaceChildren();
+                if (filteredNews.length === 0) {
+                    showMessage("No matching headlines found.");
+                    return;
+                }
+
+                filteredNews.forEach(item => {
+                    const card = document.createElement("article");
+                    card.className = "live-news-card";
+
+                    const source = document.createElement("div");
+                    source.className = "live-news-card-source";
+                    source.textContent = item.author || "News publisher";
+
+                    const title = document.createElement("h3");
+                    title.textContent = item.title || "Untitled story";
+
+                    const date = document.createElement("div");
+                    date.className = "live-news-card-date";
+                    const published = new Date(item.pubDate);
+                    date.textContent = Number.isNaN(published.getTime())
+                        ? "Publication date unavailable"
+                        : published.toLocaleString();
+
+                    card.append(source, title, date);
+                    try {
+                        const articleURL = new URL(item.link);
+                        if (articleURL.protocol === "https:" || articleURL.protocol === "http:") {
+                            const link = document.createElement("a");
+                            link.href = articleURL.href;
+                            link.target = "_blank";
+                            link.rel = "noopener noreferrer";
+                            link.textContent = "Read Full Story →";
+                            card.appendChild(link);
+                        }
+                    } catch (error) {
+                        // Invalid article links are omitted.
+                    }
+                    container.appendChild(card);
+                });
+            }
+
+            async function loadNews(category = currentCategory) {
+                if (!feeds[category]) return;
+
+                currentCategory = category;
+                const thisRequest = ++requestNumber;
+                categoryButtons.forEach(button => {
+                    button.setAttribute("aria-pressed", String(button.dataset.liveCategory === category));
+                });
+                statusText.textContent = "Fetching latest headlines...";
+                refreshButton.disabled = true;
+                refreshButton.textContent = "Loading...";
+                showMessage("Loading latest news...");
+
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 15000);
+                try {
+                    const apiURL = "https://api.rss2json.com/v1/api.json?rss_url=" +
+                        encodeURIComponent(feeds[category]);
+                    const response = await fetch(apiURL, { signal: controller.signal });
+                    if (!response.ok) throw new Error("News service unavailable");
+                    const data = await response.json();
+                    if (thisRequest !== requestNumber) return;
+                    if (data.status !== "ok" || !Array.isArray(data.items) || data.items.length === 0) {
+                        throw new Error("No headlines available");
+                    }
+
+                    allNews = data.items;
+                    displayNews();
+                    statusText.textContent = "Showing " + allNews.length + " headlines";
+                    updatedText.textContent = "Last checked: " + new Date().toLocaleTimeString();
+                } catch (error) {
+                    if (thisRequest !== requestNumber) return;
+                    allNews = [];
+                    showMessage(error.name === "AbortError"
+                        ? "The news request timed out. Please try again."
+                        : "Unable to load news. Check your connection and try again.");
+                    statusText.textContent = "News unavailable";
+                    updatedText.textContent = "Update unsuccessful";
+                } finally {
+                    clearTimeout(timeout);
+                    if (thisRequest === requestNumber) {
+                        refreshButton.disabled = false;
+                        refreshButton.textContent = "↻ Refresh";
+                    }
+                }
+            }
+
+            categoryButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    searchInput.value = "";
+                    loadNews(button.dataset.liveCategory);
+                });
+            });
+            searchInput.addEventListener("input", displayNews);
+            refreshButton.addEventListener("click", () => loadNews(currentCategory));
+            loadNews("nigeria");
+            setInterval(() => loadNews(currentCategory), 5 * 60 * 1000);
+        })();
     </script>
 </body>
 </html>
