@@ -1,125 +1,540 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Nzenweaku Sopuruchukwu Michael, a creative developer and student.">
-    <title>Nzenweaku Sopuruchukwu Michael | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .contact-clock { display: inline-flex; flex-direction: column; gap: 6px; margin-top: 24px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.035); }
-        .contact-clock-label { color: #85879c; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
-        #clock-time { color: #69b4ff; font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
-        #clock-date { color: #aaaabd; font-size: 13px; }
-        .contact-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-        .contact-option { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.035); color: #f7f7fb; font-size: 13px; font-weight: 700; transition: transform .2s, border-color .2s, background .2s; }
-        .contact-option:hover, .contact-option:focus-visible { transform: translateY(-2px); border-color: #69b4ff; background: rgba(105,180,255,.09); }
-        .contact-option:focus-visible { outline: 2px solid #69b4ff; outline-offset: 3px; }
-        .contact-option svg { width: 18px; height: 18px; fill: none; stroke: #69b4ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        @media (max-width: 420px) { .contact-options { flex-direction: column; align-items: stretch; } }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075c35">
+<meta name="description" content="Michael's personal portfolio - Christmas Edition">
+<title>Michael's Portfolio | Christmas Edition</title>
 
-        .games { padding-top: 100px; padding-bottom: 100px; }
-        .games-heading { margin-bottom: 34px; }
-        .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .game-panel { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.015)); }
-        .game-panel h3 { margin: 0 0 8px; font-family: "Manrope", sans-serif; font-size: 22px; }
-        .game-description, .game-status { color: var(--muted); line-height: 1.6; }
-        .game-status { min-height: 24px; margin: 14px 0; font-size: 14px; }
-        .quiz-question { margin: 18px 0; font-weight: 700; line-height: 1.5; }
-        .quiz-options { display: grid; gap: 9px; }
-        .quiz-option { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); color: var(--text); text-align: left; cursor: pointer; }
-        .quiz-option:hover, .quiz-option.selected { border-color: var(--blue); background: rgba(84,165,255,.1); }
-        .quiz-option.correct { border-color: #58d69b; background: rgba(88,214,155,.12); }
-        .quiz-option.incorrect { border-color: #ff7185; background: rgba(255,113,133,.12); }
-        .game-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-        .game-button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; cursor: pointer; }
-        .game-button:hover { border-color: var(--blue); }
-        .game-button:disabled { opacity: .5; cursor: not-allowed; }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-        .chess-board { --dark:#769656; --light:#eeeed2; --orange:#f59e0b; display:grid; grid-template-columns:repeat(8,1fr); width:min(100%,400px); aspect-ratio:1; margin:18px auto; overflow:hidden; border:5px solid #3f2d20; border-radius:4px; box-shadow:0 18px 45px rgba(0,0,0,.35); }
-        .chess-square { width:100%; height:100%; aspect-ratio:1; display:grid; place-items:center; padding:0; border:0; position:relative; font-family:"Segoe UI Symbol","Arial Unicode MS","DejaVu Sans",serif; font-size:clamp(22px,5vw,42px); line-height:1; cursor:pointer; }
-        .chess-square.light { background:var(--light); color:#111827; }
-        .chess-square.dark { background:var(--dark); color:#111827; }
-        .chess-square.selected { box-shadow:inset 0 0 0 5px var(--orange); }
-        .chess-square.valid::after { content:""; position:absolute; width:14px; height:14px; border-radius:50%; background:rgba(245,158,11,.9); }
-        .chess-square.capture::after { content:""; position:absolute; inset:5px; border-radius:50%; border:5px solid rgba(245,158,11,.9); }
-        .chess-square:focus-visible { outline:3px solid #69b4ff; outline-offset:-3px; z-index:1; }
+body {
+  font-family: Arial, sans-serif;
+  background: #101b17;
+  color: white;
+  overflow-x: hidden;
+}
 
-        @media (max-width: 760px) { .games { padding-top: 80px; padding-bottom: 80px; } .games-grid { grid-template-columns:1fr; } }
-    </style>
+header {
+  background: #075c35;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 3px solid gold;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px;
+  background: #09251b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a:focus {
+  color: gold;
+}
+
+.lights {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  background: #09251b;
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: glow 1s infinite alternate;
+}
+
+.light:nth-child(3n) { background: red; }
+.light:nth-child(3n+1) { background: gold; }
+.light:nth-child(3n+2) { background: lime; }
+
+@keyframes glow {
+  from { box-shadow: 0 0 3px white; }
+  to { box-shadow: 0 0 15px white; }
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: linear-gradient(135deg, #075c35, #9b1025);
+}
+
+.hero h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin: 10px;
+}
+
+.tree {
+  font-size: 75px;
+  margin: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-8px); }
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 8px 4px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid gold;
+  outline-offset: 3px;
+}
+
+.gold-btn {
+  background: gold;
+  color: #222;
+}
+
+section {
+  padding: 35px 18px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+  color: gold;
+}
+
+.countdown {
+  text-align: center;
+  background: #164a31;
+  border: 1px solid gold;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+#timer {
+  font-size: 22px;
+  color: gold;
+  margin-top: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #1b3028;
+  border: 1px solid #38644d;
+  padding: 22px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.bank {
+  background: white;
+  color: #222;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.bank-header {
+  background: #a90020;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.demo-warning {
+  background: #fff0d4;
+  color: #754400;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.bank-content {
+  padding: 20px;
+}
+
+.balance {
+  background: #f7e9ec;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.balance h2 {
+  color: #a90020;
+  margin-top: 10px;
+}
+
+.bank-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bank-buttons button {
+  background: #a90020;
+  color: white;
+  flex: 1;
+}
+
+.transactions {
+  margin-top: 25px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 5px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+footer {
+  background: #09251b;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
+  border-top: 2px solid gold;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 100;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 500px) {
+  .hero h2 { font-size: 27px; }
+  #timer { font-size: 16px; }
+  .bank-content { padding: 13px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-    <div class="page-glow glow-one" aria-hidden="true"></div>
-    <div class="page-glow glow-two" aria-hidden="true"></div>
 
-    <header class="nav-wrap">
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">NSM</span><span class="brand-name">Sopuruchukwu</span></a>
-            <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-            <div class="nav-links">
-                <a class="nav-link active" href="#home">Home</a>
-                <a class="nav-link" href="#about">About Me</a>
-                <a class="nav-link" href="#skills">Skills</a>
-                <a class="nav-link" href="#games">Games</a>
-                <a class="nav-link nav-cta" href="#contact">Contact Me</a>
-            </div>
-        </nav>
-    </header>
+<div class="lights" aria-hidden="true">
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+  <span class="light"></span>
+</div>
 
-    <main>
-        <section class="section hero" id="home">
-            <div class="hero-content reveal">
-                <div class="availability"><span></span> Available for opportunities</div>
-                <p class="eyebrow">Personal Portfolio</p>
-                <h1>Nzenweaku<br><span>Sopuruchukwu Michael</span></h1>
-                <p class="hero-role">Creative <strong>Developer &amp; Student</strong></p>
-                <p class="hero-description">I create polished digital experiences and turn ideas into functional, thoughtful designs, with a focus on growth and continuous learning.</p>
-                <div class="hero-actions"><a class="button button-primary" href="#contact">Let's work together <span>→</span></a><a class="button button-secondary" href="#about">Explore my story</a></div>
-                <div class="hero-socials" aria-label="Social links"><a href="https://github.com/tirchee011-ux" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:andrewsopurumike2011@gmail.com">Email</a></div>
-            </div>
-            <div class="hero-visual reveal" aria-label="Portfolio identity"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="code-chip" aria-hidden="true">&lt;/&gt;</div><div class="portrait-card"><div class="portrait-grid" aria-hidden="true"></div><div class="monogram">N<span>SM</span></div></div><div class="status-chip"><span></span> Open to opportunities</div></div>
-        </section>
+<header>
+  <h1>🎄 MICHAEL'S PORTFOLIO 🎄</h1>
+  <p>Christmas Edition ✨</p>
+</header>
 
-        <section class="section about" id="about">
-            <div class="section-heading reveal"><p class="eyebrow">About Me</p><h2>Building with purpose,<br><span>learning with passion.</span></h2></div>
-            <div class="about-grid"><div class="about-copy reveal"><p class="lead">I am a motivated student who enjoys learning new technologies, solving problems, and creating work that looks clean and feels effortless.</p><p>My approach combines curiosity, discipline, and attention to detail. I value strong communication, continuous improvement, and meaningful results.</p><a class="text-link" href="#skills">View my skills <span>→</span></a></div><div class="stats-grid reveal"><article><strong>100%</strong><span>Commitment to growth</span></article><article><strong>5+</strong><span>Core skill areas</span></article><article><strong>∞</strong><span>Ideas to explore</span></article></div></div>
-        </section>
+<nav aria-label="Main navigation">
+  <a href="#home">Home</a>
+  <a href="#christmas">Christmas</a>
+  <a href="#bank">Bank Portal Demo</a>
+  <a href="#about">About Me</a>
+</nav>
 
-        <section class="section skills" id="skills">
-            <div class="section-heading reveal"><p class="eyebrow">My Skills</p><h2>Tools and abilities for<br><span>digital creation.</span></h2></div>
-            <div class="skill-grid"><article class="skill-card reveal"><p>01</p><div class="skill-icon">&lt;/&gt;</div><h3>Web Development</h3><span>Building responsive, accessible and structured websites.</span></article><article class="skill-card reveal"><p>02</p><div class="skill-icon">UI</div><h3>UI &amp; Visual Design</h3><span>Creating modern layouts with strong hierarchy and clarity.</span></article><article class="skill-card reveal"><p>03</p><div class="skill-icon">01</div><h3>Problem Solving</h3><span>Using logic and creativity to develop practical solutions.</span></article></div>
-            <div class="tech-list reveal" aria-label="Technologies"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span><span>Communication</span></div>
-        </section>
+<main>
 
-        <section class="section games" id="games">
-            <div class="section-heading games-heading reveal"><p class="eyebrow">Play a little</p><h2>Games &amp; challenges<br><span>take a break.</span></h2></div>
-            <div class="games-grid">
-                <article class="game-panel reveal" aria-labelledby="quiz-title">
-                    <h3 id="quiz-title">Quick Quiz</h3><p class="game-description">Test your general knowledge with a short five-question quiz.</p><p class="game-status" id="quiz-progress" aria-live="polite">Question 1 of 5</p><p class="quiz-question" id="quiz-question"></p><div class="quiz-options" id="quiz-options"></div><p class="game-status" id="quiz-feedback" aria-live="polite"></p>
-                    <div class="game-actions"><button class="game-button" id="quiz-submit" type="button">Check answer</button><button class="game-button" id="quiz-next" type="button" hidden>Next question</button><button class="game-button" id="quiz-restart" type="button" hidden>Play again</button></div>
-                </article>
-                <article class="game-panel reveal" aria-labelledby="chess-title">
-                    <h3 id="chess-title">Chess</h3><p class="game-description">Play White or Black with a friend. Select a piece, then choose a highlighted square.</p><p class="game-status" id="chess-status" aria-live="polite">White to move</p>
-                    <div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div>
-                    <div class="game-actions"><button class="game-button" id="chess-reset" type="button">New game</button></div>
-                </article>
-            </div>
-        </section>
+<div class="hero" id="home">
+  <div class="tree" aria-hidden="true">🎄</div>
+  <h2>MERRY CHRISTMAS! 🎅</h2>
+  <p>Welcome to my festive portfolio.</p>
+  <p>Wishing you joy, peace and happiness! 🎁</p>
+  <a href="#christmas">
+    <button class="gold-btn">Explore Christmas</button>
+  </a>
+</div>
 
-        <section class="section contact" id="contact">
-            <div class="contact-card reveal">
-                <div class="contact-copy"><p class="eyebrow">Contact Me</p><h2>Let's create<br><span>something great.</span></h2><p>Have an opportunity, project, or idea? Send me a message and let's start a conversation.</p><a class="contact-email" href="mailto:andrewsopurumike2011@gmail.com">andrewsopurumike2011@gmail.com <span>→</span></a>
-                    <div class="contact-options" aria-label="Contact options"><a class="contact-option" href="tel:+2348160735679"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg><span>Phone</span></a><a class="contact-option" href="mailto:andrewsopurumike2011@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Gmail</span></a><a class="contact-option" href="https://wa.me/2348160735679" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.57 7.46L3 20l1.04-5.19A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4l1-1 2 1c-.2 1-1 2-2 2-3.5-.5-6.5-3.5-7-7 0-1 1-1.8 2-2l1 2-1 1Z"/></svg><span>WhatsApp</span></a></div>
-                    <div class="contact-clock" role="timer" aria-label="Your local time"><span class="contact-clock-label">YOUR LOCAL TIME</span><time id="clock-time">--:--:--</time><span id="clock-date">Loading date...</span></div>
-                </div>
-                <form class="contact-form" id="contactForm"><label>Name<input type="text" name="name" placeholder="Your name" required></label><label>Email<input type="email" name="email" placeholder="you@example.com" required></label><label>Message<textarea name="message" rows="5" placeholder="Tell me about your project" required></textarea></label><button class="button button-primary" type="submit">Send message <span>→</span></button><p class="form-status" aria-live="polite"></p></form>
-            </div>
-        </section>
-    </main>
-    <footer><a class="brand" href="#home" aria-label="Back to home"><span class="brand-mark">NSM</span></a><p>© <span id="year"></span> Nzenweaku Sopuruchukwu Michael</p><a class="back-top" href="#home">Back to top ↑</a></footer>
-    <script src="script.js"></script>
+<section id="christmas">
+  <h2 class="section-title">🎅 Christmas Celebration</h2>
+
+  <div class="countdown">
+    <h3>🎄 Countdown to Christmas Day 🎄</h3>
+    <div id="timer" aria-live="off">Loading...</div>
+  </div>
+
+  <div class="cards" style="margin-top:20px">
+    <div class="card">
+      <div style="font-size:45px">🎅</div>
+      <h3>Santa Claus</h3>
+      <p>Santa is coming to town!</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:45px">🎁</div>
+      <h3>Christmas Gifts</h3>
+      <p>Share happiness and love.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:45px">❄️</div>
+      <h3>Winter Magic</h3>
+      <p>Enjoy the Christmas atmosphere.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bank">
+  <h2 class="section-title">🏦 Access Bank Portal</h2>
+
+  <div class="bank">
+    <div class="bank-header">
+      <h2>ACCESS BANK</h2>
+      <p>Banking Dashboard Concept</p>
+    </div>
+
+    <div class="demo-warning">
+      DEMONSTRATION ONLY. NOT AN OFFICIAL ACCESS BANK SERVICE.
+      No real banking transactions take place.
+    </div>
+
+    <div class="bank-content">
+      <div class="balance">
+        <p>Demo Account Balance</p>
+        <h2 id="balance">₦250,000.00</h2>
+        <small>Fictional demonstration balance</small>
+      </div>
+
+      <h3>Demo Transactions</h3>
+
+      <div class="bank-buttons">
+        <button type="button" onclick="deposit()">Demo Deposit</button>
+        <button type="button" onclick="transfer()">Demo Transfer</button>
+      </div>
+
+      <div class="transactions">
+        <h3>Recent Transactions</h3>
+        <div id="transactionList">
+          <div class="transaction">
+            <span>Demo Welcome Credit</span>
+            <strong style="color:green">+₦250,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:25px">
+        <p>Visit the official Access Bank website:</p>
+        <a href="https://ibank.accessbankplc.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          <button type="button" style="background:#a90020;color:white">
+            Official Banking Portal ↗
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="card">
+    <h3>Nzenweaku Sopuruchukwu Michael</h3>
+    <p>
+      Welcome to my personal portfolio!
+      I am exploring web development, technology,
+      gaming and creative projects.
+    </p>
+    <p>Thanks for visiting! 🎄</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>🎄 Merry Christmas! 🎄</h3>
+  <p>Created by Michael</p>
+  <p>© 2026 My Portfolio</p>
+</footer>
+
+<script>
+
+// Christmas countdown
+function updateCountdown() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let christmas = new Date(year, 11, 25);
+
+  if (now >= christmas) {
+    christmas = new Date(year + 1, 11, 25);
+  }
+
+  const difference = christmas - now;
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(difference / 3600000) % 24;
+  const minutes = Math.floor(difference / 60000) % 60;
+  const seconds = Math.floor(difference / 1000) % 60;
+
+  document.getElementById("timer").textContent =
+    `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Falling snow
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion) {
+  setInterval(() => {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 10000);
+  }, 400);
+}
+
+// DEMO BANKING ONLY
+let demoBalance = 250000;
+
+function updateBalance() {
+  document.getElementById("balance").textContent =
+    "₦" + demoBalance.toLocaleString("en-NG", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+}
+
+function addTransaction(name, amount, positive) {
+  const item = document.createElement("div");
+  item.className = "transaction";
+
+  const description = document.createElement("span");
+  description.textContent = name;
+
+  const value = document.createElement("strong");
+  value.style.color = positive ? "green" : "red";
+  value.textContent =
+    (positive ? "+" : "-") +
+    "₦" + amount.toLocaleString("en-NG");
+
+  item.append(description, value);
+
+  const list = document.getElementById("transactionList");
+  list.prepend(item);
+
+  while (list.children.length > 8) {
+    list.lastElementChild.remove();
+  }
+}
+
+function getAmount(action) {
+  const answer = prompt(
+    `Enter a demo ${action} amount in Naira:`
+  );
+
+  if (answer === null || answer.trim() === "") {
+    return null;
+  }
+
+  const amount = Number(answer);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter a valid positive amount.");
+    return null;
+  }
+
+  if (amount > 1000000) {
+    alert("Demo limit is ₦1,000,000 per transaction.");
+    return null;
+  }
+
+  return amount;
+}
+
+function deposit() {
+  const amount = getAmount("deposit");
+
+  if (amount === null) return;
+
+  demoBalance += amount;
+  updateBalance();
+
+  addTransaction("Demo Deposit", amount, true);
+
+  alert("Demo deposit successful! No real money was moved.");
+}
+
+function transfer() {
+  const amount = getAmount("transfer");
+
+  if (amount === null) return;
+
+  if (amount > demoBalance) {
+    alert("Insufficient demo balance!");
+    return;
+  }
+
+  demoBalance -= amount;
+  updateBalance();
+
+  addTransaction("Demo Transfer", amount, false);
+
+  alert("Demo transfer successful! No real money was transferred.");
+}
+
+</script>
+
 </body>
 </html>
