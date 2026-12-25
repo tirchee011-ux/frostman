@@ -60,9 +60,6 @@
         .holiday-lights span:nth-child(3n) { background: #ff5269; }
         .holiday-lights span:nth-child(3n + 1) { background: #ffd84d; }
         .holiday-lights span:nth-child(3n + 2) { background: #58d69b; }
-        .holiday-countdown { margin-top: 20px; padding: 24px; border: 1px solid rgba(255,216,77,.45); border-radius: 16px; background: rgba(22,74,49,.35); text-align: center; }
-        .holiday-countdown h3 { margin: 0; font-family: "Manrope", sans-serif; }
-        #holiday-timer { margin: 12px 0 0; color: #ffd84d; font-size: clamp(17px, 3vw, 23px); font-weight: 700; font-variant-numeric: tabular-nums; }
         .holiday-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 20px; }
         .holiday-cards article { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); text-align: center; }
         .holiday-cards article > span { font-size: 42px; }
@@ -304,14 +301,9 @@
                     <span></span><span></span><span></span><span></span>
                 </div>
                 <p class="eyebrow">Christmas Edition</p>
-                <h2>Merry Christmas dear lovely visitor >🎄</span></h2>
-                <p>Wishing you joy, peace and happy Christmas ❤️ </p>
+                <h2>Merry Christmas, dear visitor! 🎄</h2>
+                <p>Wishing you joy, peace, and a happy Christmas. ❤️</p>
                 <div class="holiday-tree" aria-hidden="true">🎄</div>
-            </div>
-
-            <div class="holiday-countdown">
-                <h3>Countdown to Christmas Day</h3>
-                <p id="holiday-timer" aria-live="off">Loading countdown...</p>
             </div>
 
             <div class="holiday-cards">
@@ -344,7 +336,7 @@
                 <div class="holiday-bank-content">
                     <div class="holiday-balance">
                         <p>Fictional demo account balance</p>
-                        <strong id="holiday-balance">₦250.00</strong>
+                        <strong id="holiday-balance">₦250,000.00</strong>
                     </div>
                     <div class="holiday-bank-actions">
                         <button class="holiday-button" id="holiday-deposit" type="button">Demo Deposit</button>
@@ -368,21 +360,6 @@
     <footer><a class="brand" href="#home" aria-label="Back to home"><span class="brand-mark">NSM</span></a><p>© <span id="year"></span> Nzenweaku Sopuruchukwu Michael</p><a class="back-top" href="#home">Back to top ↑</a></footer>
     <script src="script.js"></script>
     <script>
-        const holidayTimer = document.getElementById('holiday-timer');
-        function updateHolidayCountdown() {
-            const now = new Date();
-            let christmas = new Date(now.getFullYear(), 11, 25);
-            if (now >= christmas) christmas = new Date(now.getFullYear() + 1, 11, 25);
-            const difference = christmas - now;
-            const days = Math.floor(difference / 86400000);
-            const hours = Math.floor(difference / 3600000) % 24;
-            const minutes = Math.floor(difference / 60000) % 60;
-            const seconds = Math.floor(difference / 1000) % 60;
-            holidayTimer.textContent = `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
-        }
-        updateHolidayCountdown();
-        setInterval(updateHolidayCountdown, 1000);
-
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             setInterval(() => {
                 const snowflake = document.createElement('span');
@@ -397,7 +374,7 @@
             }, 400);
         }
 
-        let holidayBalance = 25000;
+        let holidayBalance = 250000;
         const holidayBalanceDisplay = document.getElementById('holiday-balance');
         const holidayTransactions = document.getElementById('holiday-transactions');
         const holidayFormatAmount = amount => `₦${amount.toLocaleString('en-NG', {
