@@ -164,6 +164,8 @@
         #michael-intro #intro-skip { display: block; margin: 18px auto; border: 0; background: transparent; color: #94a3b8; cursor: pointer; }
         #michael-intro button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         #michael-intro #sound-toggle { position: absolute; top: 20px; right: 20px; z-index: 5; padding: 10px 15px; border: 1px solid #38bdf8; border-radius: 25px; background: #172554; color: #fff; cursor: pointer; }
+        #music-toggle { position: fixed; right: 18px; bottom: 18px; z-index: 90; min-height: 42px; padding: 0 14px; border: 1px solid rgba(56,189,248,.55); border-radius: 22px; background: rgba(23,37,84,.92); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.28); backdrop-filter: blur(10px); }
+        #music-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
         #michael-intro .intro-footer { margin-top: 45px; color: #64748b; font-size: 10px; letter-spacing: 4px; }
         #michael-intro .intro-particles { position: absolute; inset: 0; background-image: radial-gradient(#ffffff99 1px, transparent 1px); background-size: 55px 55px; animation: michael-intro-particles 15s linear infinite; opacity: .25; pointer-events: none; }
         @keyframes michael-intro-appear { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: translateY(0); } }
@@ -193,6 +195,7 @@
             <div class="intro-footer">DESIGN • TECHNOLOGY • INNOVATION</div>
         </div>
     </div>
+    <button id="music-toggle" type="button" aria-pressed="true" aria-label="Mute Carol of the Bells background music">🔊 MUSIC ON</button>
     <div class="page-glow glow-one" aria-hidden="true"></div>
     <div class="page-glow glow-two" aria-hidden="true"></div>
 
@@ -350,8 +353,7 @@
         }
 
     </script>
-    <script>     
-        let
+    <script>
         let currentCategory = "All";
 
         function displayNews() {
@@ -541,30 +543,108 @@
             setInterval(() => loadNews(currentCategory), 5 * 60 * 1000);
         })();
     </script>
-    <audio id="intro-sound" preload="auto">
-        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="enter-sound" preload="auto">
-        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
-    </audio>
     <script>
         (() => {
             const intro = document.getElementById("michael-intro");
-            const introAudio = document.getElementById("intro-sound");
-            const enterAudio = document.getElementById("enter-sound");
             const soundToggle = document.getElementById("sound-toggle");
+            const musicToggle = document.getElementById("music-toggle");
             const typing = document.getElementById("intro-typing");
             const enterButton = document.getElementById("intro-enter");
             const skipButton = document.getElementById("intro-skip");
 
-            if (!intro || !introAudio || !enterAudio || !soundToggle || !typing || !enterButton || !skipButton) return;
+            if (!intro || !soundToggle || !typing || !enterButton || !skipButton) return;
 
             let soundEnabled = true;
             let finished = false;
+            let audioContext = null;
+            let masterGain = null;
+            let scheduler = null;
+            let nextNoteTime = 0;
+            let sequenceIndex = 0;
+            let audioStarted = false;
             const messages = ["Future Developer", "Creative Thinker", "Technology Enthusiast"];
             let messageIndex = 0;
             let charIndex = 0;
             let deleting = false;
+            const beat = 60 / 170;
+            const melody = [
+                ["C5", 1], ["B4", 0.5], ["C5", 0.5], ["A4", 1],
+                ["C5", 1], ["B4", 0.5], ["C5", 0.5], ["A4", 1],
+                ["C5", 1], ["B4", 0.5], ["C5", 0.5], ["A4", 1],
+                ["E5", 1], ["D5", 0.5], ["E5", 0.5], ["C5", 1],
+                ["E5", 1], ["D5", 0.5], ["E5", 0.5], ["C5", 1],
+                ["A5", 1], ["A5", 0.5], ["A5", 0.5], ["G5", 1],
+                ["F5", 1], ["E5", 1], ["D5", 1],
+                ["C5", 1], ["B4", 0.5], ["C5", 0.5], ["A4", 1]
+            ];
+            const bassNotes = ["A3", "G3", "F3", "E3", "A3", "C4", "D3", "A3"];
+            const noteOffsets = { C3:48, D3:50, E3:52, F3:53, G3:55, A3:57, C4:60, A4:69, B4:71, C5:72, D5:74, E5:76, F5:77, G5:79, A5:81 };
+
+            function midiFrequency(midi) {
+                return 440 * Math.pow(2, (midi - 69) / 12);
+            }
+
+            function scheduleBell(noteName, time, duration, volume) {
+                const midi = noteOffsets[noteName];
+                if (midi === undefined) return;
+                const oscillator = audioContext.createOscillator();
+                const overtone = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const overtoneGain = audioContext.createGain();
+
+                oscillator.type = "sine";
+                overtone.type = "sine";
+                oscillator.frequency.setValueAtTime(midiFrequency(midi), time);
+                overtone.frequency.setValueAtTime(midiFrequency(midi) * 2.76, time);
+
+                gain.gain.setValueAtTime(0.0001, time);
+                gain.gain.exponentialRampToValueAtTime(volume, time + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+                overtoneGain.gain.setValueAtTime(volume * 0.35, time);
+                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, time + duration * 0.7);
+
+                oscillator.connect(gain);
+                overtone.connect(overtoneGain);
+                gain.connect(masterGain);
+                overtoneGain.connect(masterGain);
+                oscillator.start(time);
+                overtone.start(time);
+                oscillator.stop(time + duration);
+                overtone.stop(time + duration);
+            }
+
+            function scheduleNextNotes() {
+                if (!audioContext || !masterGain) return;
+                while (nextNoteTime < audioContext.currentTime + 0.12) {
+                    const [noteName, duration] = melody[sequenceIndex % melody.length];
+                    scheduleBell(noteName, nextNoteTime, duration * beat * 0.82, 0.18);
+
+                    if (sequenceIndex % 12 === 0) {
+                        const bassName = bassNotes[Math.floor(sequenceIndex / 12) % bassNotes.length];
+                        scheduleBell(bassName, nextNoteTime, beat * 2.4, 0.09);
+                    }
+
+                    nextNoteTime += duration * beat;
+                    sequenceIndex++;
+                }
+            }
+
+            function startCarol() {
+                if (!soundEnabled) return;
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    masterGain = audioContext.createGain();
+                    masterGain.gain.value = 0.7;
+                    masterGain.connect(audioContext.destination);
+                    nextNoteTime = audioContext.currentTime + 0.05;
+                }
+                if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+                if (!audioStarted) {
+                    audioStarted = true;
+                    scheduleNextNotes();
+                    scheduler = window.setInterval(scheduleNextNotes, 40);
+                }
+            }
 
             function startTyping() {
                 if (finished) return;
@@ -589,23 +669,21 @@
             }
 
             function playIntro() {
-                if (!soundEnabled || finished) return;
-
-                introAudio.volume = 0.3;
-                introAudio.currentTime = 0;
-                introAudio.play().catch(() => {});
+                startCarol();
             }
 
             function toggleSound() {
                 soundEnabled = !soundEnabled;
                 soundToggle.textContent = soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
                 soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-
-                if (!soundEnabled) {
-                    introAudio.pause();
-                    enterAudio.pause();
-                } else if (!finished) {
-                    playIntro();
+                musicToggle.textContent = soundEnabled ? "🔊 MUSIC ON" : "🔇 MUSIC OFF";
+                musicToggle.setAttribute("aria-pressed", String(soundEnabled));
+                if (!audioContext) return;
+                if (soundEnabled) {
+                    audioContext.resume().catch(() => {});
+                    if (!audioStarted) startCarol();
+                } else {
+                    audioContext.suspend().catch(() => {});
                 }
             }
 
@@ -613,12 +691,7 @@
                 if (finished) return;
 
                 finished = true;
-                if (soundEnabled) {
-                    enterAudio.volume = 0.4;
-                    enterAudio.play().catch(() => {});
-                }
-
-                introAudio.pause();
+                if (soundEnabled) startCarol();
                 try {
                     sessionStorage.setItem("michaelIntroSeen", "yes");
                 } catch (error) {
@@ -646,6 +719,7 @@
             });
 
             soundToggle.addEventListener("click", toggleSound);
+            if (musicToggle) musicToggle.addEventListener("click", toggleSound);
             enterButton.addEventListener("click", leaveIntro);
             skipButton.addEventListener("click", leaveIntro);
 
@@ -659,6 +733,7 @@
             if (introSeen) {
                 finished = true;
                 intro.style.display = "none";
+                document.addEventListener("pointerdown", playIntro, { once: true });
                 return;
             }
 
